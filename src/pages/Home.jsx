@@ -24,9 +24,7 @@ function Home() {
 
   useEffect(() => {
     axios
-      .get(
-        `https://back-end-production-a765.up.railway.app/kelastaken/user/${idUser}`
-      )
+      .get(`http://localhost:3000/kelastaken/user/${idUser}`)
       .then(function (response) {
         setClassTaken(response.data.doc);
         setIsLoading(false);
@@ -36,9 +34,7 @@ function Home() {
 
   useEffect(() => {
     axios
-      .get(
-        `https://back-end-production-a765.up.railway.app/Kelas/Admin/${idUser}`
-      )
+      .get(`http://localhost:3000/Kelas/Admin/${idUser}`)
       .then(function (response) {
         setData(response.data.doc);
         setIsLoading(false);

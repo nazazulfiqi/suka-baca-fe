@@ -27,10 +27,7 @@ function TeacherAccount() {
   if (localStorage.getItem("token") !== null) {
     useEffect(() => {
       axios
-        .get(
-          `https://back-end-production-a765.up.railway.app/Admin/${idAdmin}`,
-          { headers: header }
-        )
+        .get(`http://localhost:3000/Admin/${idAdmin}`, { headers: header })
         .then((result) => {
           setIsLoading(false);
           setData(result.data.message);

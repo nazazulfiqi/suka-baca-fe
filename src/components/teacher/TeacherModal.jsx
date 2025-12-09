@@ -12,7 +12,7 @@ function TeacherModal() {
   const createClass = () => {
     axios
       .post(
-        `https://back-end-production-a765.up.railway.app/Kelas/`,
+        `http://localhost:3000/Kelas/`,
         {
           nama: kelas,
           ket: desc,

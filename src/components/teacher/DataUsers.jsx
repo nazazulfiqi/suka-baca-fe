@@ -23,12 +23,9 @@ function DataUsers({ id, nama, email }) {
     }).then((willDelete) => {
       if (willDelete) {
         axios
-          .delete(
-            `https://back-end-production-a765.up.railway.app/Admin/deleteUser/${idUser}`,
-            {
-              headers: header,
-            }
-          )
+          .delete(`http://localhost:3000/Admin/deleteUser/${idUser}`, {
+            headers: header,
+          })
           .then((res) => {
             swal("account deleted successfully.", {
               icon: "success",
@@ -61,7 +58,7 @@ function DataUsers({ id, nama, email }) {
     } else {
       axios
         .put(
-          `https://back-end-production-a765.up.railway.app/Admin/updateUser/${idUpdate}`,
+          `http://localhost:3000/Admin/updateUser/${idUpdate}`,
           {
             nama: updateUsername,
           },

@@ -24,7 +24,7 @@ function Account() {
   if (localStorage.getItem("token") !== null) {
     useEffect(() => {
       axios
-        .get(`https://back-end-production-a765.up.railway.app/User/${idUser}`, {
+        .get(`http://localhost:3000/User/${idUser}`, {
           headers: header,
         })
         .then((result) => {

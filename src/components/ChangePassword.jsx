@@ -36,16 +36,13 @@ function ChangePassword() {
       icon: "warning",
       buttons: true,
       dangerMode: true,
-    }).then(willDelete => {
+    }).then((willDelete) => {
       if (willDelete) {
         axios
-          .delete(
-            `https://back-end-production-a765.up.railway.app/User/${idUser}`,
-            {
-              headers: header,
-            }
-          )
-          .then(res => {
+          .delete(`http://localhost:3000/User/${idUser}`, {
+            headers: header,
+          })
+          .then((res) => {
             swal("account deleted successfully.", {
               icon: "success",
             }),
@@ -57,15 +54,15 @@ function ChangePassword() {
     });
   };
 
-  const handlePassword = e => {
+  const handlePassword = (e) => {
     setPassword(e.target.value);
   };
 
-  const handleUsername = e => {
+  const handleUsername = (e) => {
     setUsername(e.target.value);
   };
 
-  const handleNewPassword = e => {
+  const handleNewPassword = (e) => {
     setNewPassword(e.target.value);
   };
 
@@ -79,7 +76,7 @@ function ChangePassword() {
     } else {
       axios
         .put(
-          `https://back-end-production-a765.up.railway.app/user/${idUser}`,
+          `http://localhost:3000/user/${idUser}`,
           {
             nama: username,
           },
@@ -87,7 +84,7 @@ function ChangePassword() {
             headers: header,
           }
         )
-        .then(result => {
+        .then((result) => {
           swal(
             "Success!",
             "Username has been changed successfully.",
@@ -114,7 +111,7 @@ function ChangePassword() {
     } else {
       axios
         .put(
-          `https://back-end-production-a765.up.railway.app/user/${idUser}`,
+          `http://localhost:3000/user/${idUser}`,
           {
             password: password,
             newPassword: newpassword,
@@ -123,7 +120,7 @@ function ChangePassword() {
             headers: header,
           }
         )
-        .then(result => {
+        .then((result) => {
           swal(
             "Success!",
             "password has been changed successfully.",
@@ -136,7 +133,7 @@ function ChangePassword() {
             setPassword(""),
             setNewPassword("");
         })
-        .catch(error => {
+        .catch((error) => {
           if (
             error.response.data.message ==
             '"password" length must be at least 6 characters long'

@@ -30,7 +30,7 @@ function Login() {
       password: password,
     };
     axios
-      .post("https://back-end-production-a765.up.railway.app/User/login", data)
+      .post("http://localhost:3000/User/login", data)
       .then((result) => {
         swal("Success!", "login successfully.", "success", {
           timer: 1000,

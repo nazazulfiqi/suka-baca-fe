@@ -36,7 +36,7 @@ function successGetLiteration(data) {
 export function getQuizById(id) {
   return async (dispatch) => {
     dispatch(fetchStart());
-    const result = await axios.get(`https://back-end-production-a765.up.railway.app/quiz/${id}`);
+    const result = await axios.get(`http://localhost:3000/quiz/${id}`);
     dispatch(successGetQuizByID(result.data.doc));
   };
 }
@@ -44,7 +44,7 @@ export function getQuizById(id) {
 export function getQuiz(id) {
   return async (dispatch) => {
     dispatch(fetchStart());
-    const result = await axios.get(`https://back-end-production-a765.up.railway.app/quiz/${id}`);
+    const result = await axios.get(`http://localhost:3000/quiz/${id}`);
     dispatch(successGetQuiz(result.data));
   };
 }
@@ -52,7 +52,9 @@ export function getQuiz(id) {
 export function getLiteration() {
   return async (dispatch) => {
     dispatch(fetchStart());
-    const result = await axios.get(`https://634c0ee3317dc96a30906a1a.mockapi.io//literation`);
+    const result = await axios.get(
+      `https://634c0ee3317dc96a30906a1a.mockapi.io//literation`
+    );
     dispatch(successGetLiteration(result.data));
   };
 }

@@ -26,7 +26,7 @@ function TeacherQuizComponent() {
     e.preventDefault();
     axios
       .post(
-        "https://back-end-production-a765.up.railway.app/Quiz/",
+        "http://localhost:3000/Quiz/",
         {
           soal: {
             answer: choice,

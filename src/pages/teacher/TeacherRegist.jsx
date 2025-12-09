@@ -18,34 +18,31 @@ function TeacherRegist() {
   const [point, setPoint] = useState("");
   const p = password;
 
-  const handleUsername = e => {
+  const handleUsername = (e) => {
     setUsername(e.target.value);
   };
 
-  const handleEmail = e => {
+  const handleEmail = (e) => {
     setEmail(e.target.value);
   };
 
-  const handlePassword = e => {
+  const handlePassword = (e) => {
     setPassword(e.target.value);
   };
 
-  const handleConfirmPassword = e => {
+  const handleConfirmPassword = (e) => {
     setConfirmPassword(e.target.value);
   };
 
-  const clickRegist = e => {
+  const clickRegist = (e) => {
     const data = {
       nama: username,
       email: email,
       password: password,
     };
     axios
-      .post(
-        "https://back-end-production-a765.up.railway.app/Admin/register",
-        data
-      )
-      .then(result => {
+      .post("http://localhost:3000/Admin/register", data)
+      .then((result) => {
         if (result) {
           if (result.data) {
             setUsername("");
@@ -64,7 +61,7 @@ function TeacherRegist() {
           }
         }
       })
-      .catch(e => {
+      .catch((e) => {
         if (!username) {
           swal("Error!", "username cannot be empty", "error", {
             timer: 3000,

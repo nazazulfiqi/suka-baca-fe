@@ -18,14 +18,10 @@ function UserComponent({ username, email }) {
   }
 
   useEffect(() => {
-    axios
-      .get(
-        `https://back-end-production-a765.up.railway.app/Nilai/user/${idUser}`
-      )
-      .then((res) => {
-        setData(res.data.doc);
-        setIsLoading(false);
-      });
+    axios.get(`http://localhost:3000/Nilai/user/${idUser}`).then((res) => {
+      setData(res.data.doc);
+      setIsLoading(false);
+    });
   }, []);
 
   data.map((el) => {

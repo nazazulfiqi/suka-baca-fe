@@ -27,12 +27,9 @@ function TeacherAllUsers() {
 
   useEffect(() => {
     axios
-      .get(
-        "https://back-end-production-a765.up.railway.app/Admin/User/getAllUser",
-        {
-          headers: header,
-        }
-      )
+      .get("http://localhost:3000/Admin/User/getAllUser", {
+        headers: header,
+      })
       .then((result) => {
         setData(result.data);
       })

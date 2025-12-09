@@ -14,12 +14,10 @@ function QuizComponent() {
   const [isLoading, setIsLoading] = useState(true);
   const { id } = useParams();
   useEffect(() => {
-    axios
-      .get(`https://back-end-production-a765.up.railway.app/quiz/${id}`)
-      .then((res) => {
-        setData(res.data);
-        setIsLoading(false);
-      });
+    axios.get(`http://localhost:3000/quiz/${id}`).then((res) => {
+      setData(res.data);
+      setIsLoading(false);
+    });
   }, []);
 
   const handleSubmit = () => {
@@ -38,7 +36,7 @@ function QuizComponent() {
           };
           axios
             .post(
-              `https://back-end-production-a765.up.railway.app/Nilai`,
+              `http://localhost:3000/Nilai`,
               {
                 skor: "100",
                 user: localStorage.getItem("id"),

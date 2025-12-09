@@ -19,34 +19,31 @@ function Register() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const p = password;
 
-  const handleUsername = e => {
+  const handleUsername = (e) => {
     setUsername(e.target.value);
   };
 
-  const handleEmail = e => {
+  const handleEmail = (e) => {
     setEmail(e.target.value);
   };
 
-  const handlePassword = e => {
+  const handlePassword = (e) => {
     setPassword(e.target.value);
   };
 
-  const handleConfirmPassword = e => {
+  const handleConfirmPassword = (e) => {
     setConfirmPassword(e.target.value);
   };
 
-  const clickRegist = e => {
+  const clickRegist = (e) => {
     const data = {
       nama: username,
       email: email,
       password: password,
     };
     axios
-      .post(
-        "https://back-end-production-a765.up.railway.app/User/register",
-        data
-      )
-      .then(result => {
+      .post("http://localhost:3000/User/register", data)
+      .then((result) => {
         if (result) {
           if (result.data) {
             setUsername("");
@@ -65,7 +62,7 @@ function Register() {
           }
         }
       })
-      .catch(e => {
+      .catch((e) => {
         if (!username) {
           swal("Error!", "username cannot be empty", "error", {
             timer: 3000,
@@ -171,7 +168,7 @@ function Register() {
             </div>
             <div className="button-register">
               <button
-                onClick={e => clickRegist(e)}
+                onClick={(e) => clickRegist(e)}
                 type="button"
                 className="btn btn-primary btn-regist p-0"
                 id="register"

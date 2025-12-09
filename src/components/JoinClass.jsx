@@ -13,7 +13,7 @@ function JoinClass() {
   const handleJoin = () => {
     axios
       .post(
-        `https://back-end-production-a765.up.railway.app/kelasTaken/`,
+        `http://localhost:3000/kelasTaken/`,
         {
           user: localStorage.getItem("id"),
           kelas: joinClass,

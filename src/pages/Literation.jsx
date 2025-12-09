@@ -24,25 +24,17 @@ function Literation(props) {
   });
 
   useEffect(() => {
-    axios
-      .get(
-        `https://back-end-production-a765.up.railway.app/quiz/kelas/${idClass.id}`
-      )
-      .then((res) => {
-        setData(res.data.doc);
-        setIsLoading(false);
-      });
+    axios.get(`http://localhost:3000/quiz/kelas/${idClass.id}`).then((res) => {
+      setData(res.data.doc);
+      setIsLoading(false);
+    });
   }, []);
 
   useEffect(() => {
-    axios
-      .get(
-        `https://back-end-production-a765.up.railway.app/kelas/${idClass.id}`
-      )
-      .then((res) => {
-        setKelas(res.data.doc);
-        setIsLoading(false);
-      });
+    axios.get(`http://localhost:3000/kelas/${idClass.id}`).then((res) => {
+      setKelas(res.data.doc);
+      setIsLoading(false);
+    });
   }, []);
 
   const addQuiz = (idClass) => {
@@ -54,12 +46,9 @@ function Literation(props) {
       authadmin: localStorage.getItem("token"),
     };
     axios
-      .delete(
-        `https://back-end-production-a765.up.railway.app/kelas/${idClass}`,
-        {
-          headers: header,
-        }
-      )
+      .delete(`http://localhost:3000/kelas/${idClass}`, {
+        headers: header,
+      })
       .then(function (response) {
         navigate("/home");
       })
@@ -72,7 +61,7 @@ function Literation(props) {
     };
     axios
       .put(
-        `https://back-end-production-a765.up.railway.app/Kelas/${idClass.id}`,
+        `http://localhost:3000/Kelas/${idClass.id}`,
         {
           nama: namaKelas,
           ket: desc,
@@ -92,12 +81,9 @@ function Literation(props) {
       authUser: localStorage.getItem("token"),
     };
     axios
-      .delete(
-        `https://back-end-production-a765.up.railway.app/kelasTaken/${id}`,
-        {
-          headers: header,
-        }
-      )
+      .delete(`http://localhost:3000/kelasTaken/${id}`, {
+        headers: header,
+      })
       .then(function (response) {
         navigate("/home");
       })

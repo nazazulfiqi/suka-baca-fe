@@ -13,11 +13,11 @@ function TeacherLogin() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
 
-  const handleEmail = e => {
+  const handleEmail = (e) => {
     setEmail(e.target.value);
   };
 
-  const handlePassword = e => {
+  const handlePassword = (e) => {
     setPassword(e.target.value);
   };
 
@@ -27,8 +27,8 @@ function TeacherLogin() {
       password: password,
     };
     axios
-      .post("https://back-end-production-a765.up.railway.app/Admin/login", data)
-      .then(result => {
+      .post("http://localhost:3000/Admin/login", data)
+      .then((result) => {
         swal("Success!", "login successfully.", "success", {
           timer: 1000,
         }),
@@ -37,7 +37,7 @@ function TeacherLogin() {
         localStorage.setItem("role", "teacher");
         navigate("/home");
       })
-      .catch(err => {
+      .catch((err) => {
         // if (err.response.data.message == "Email Anda Salah!") {
         //   swal("Error!", "email is incorrect.", "error", {
         //     timer: 1000,

@@ -24,7 +24,7 @@ function TeacherUpdateQuizComponent() {
 
   useEffect(() => {
     axios
-      .get(`https://back-end-production-a765.up.railway.app/quiz/${idQuiz.id}`)
+      .get(`http://localhost:3000/quiz/${idQuiz.id}`)
       .then((res) => {
         setData(res.data.doc);
         setIsLoading(false);
@@ -39,7 +39,7 @@ function TeacherUpdateQuizComponent() {
     e.preventDefault();
     axios
       .put(
-        `https://back-end-production-a765.up.railway.app/Quiz/${idQuiz.id}`,
+        `http://localhost:3000/Quiz/${idQuiz.id}`,
         {
           nama: title,
           bacaan: literation,

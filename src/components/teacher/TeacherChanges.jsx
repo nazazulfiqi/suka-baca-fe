@@ -31,16 +31,13 @@ function TeacherChanges() {
       icon: "warning",
       buttons: true,
       dangerMode: true,
-    }).then(willDelete => {
+    }).then((willDelete) => {
       if (willDelete) {
         axios
-          .delete(
-            `https://back-end-production-a765.up.railway.app/Admin/deleteAdmin/${adminId}`,
-            {
-              headers: header,
-            }
-          )
-          .then(res => {
+          .delete(`http://localhost:3000/Admin/deleteAdmin/${adminId}`, {
+            headers: header,
+          })
+          .then((res) => {
             console.log(res);
             swal("account deleted successfully.", {
               icon: "success",
@@ -49,20 +46,20 @@ function TeacherChanges() {
             localStorage.removeItem("token");
             navigate("/teachlogin");
           })
-          .catch(err => {});
+          .catch((err) => {});
       }
     });
   };
 
-  const handleUsername = e => {
+  const handleUsername = (e) => {
     setUsername(e.target.value);
   };
 
-  const handlePassword = e => {
+  const handlePassword = (e) => {
     setPassword(e.target.value);
   };
 
-  const handleNewPassword = e => {
+  const handleNewPassword = (e) => {
     setNewPassword(e.target.value);
   };
 
@@ -76,7 +73,7 @@ function TeacherChanges() {
     } else {
       axios
         .put(
-          `https://back-end-production-a765.up.railway.app/admin/${adminId}`,
+          `http://localhost:3000/admin/${adminId}`,
           {
             password: password,
             newPassword: newpassword,
@@ -85,7 +82,7 @@ function TeacherChanges() {
             headers: header,
           }
         )
-        .then(result => {
+        .then((result) => {
           swal(
             "Success!",
             "password has been changed successfully.",
@@ -99,7 +96,7 @@ function TeacherChanges() {
             setPassword(""),
             setNewPassword("");
         })
-        .catch(error => {
+        .catch((error) => {
           if (
             error.response.data.message ==
             '"password" length must be at least 6 characters long'
@@ -157,7 +154,7 @@ function TeacherChanges() {
     } else {
       axios
         .put(
-          `https://back-end-production-a765.up.railway.app/admin/${adminId}`,
+          `http://localhost:3000/admin/${adminId}`,
           {
             nama: username,
           },
@@ -165,7 +162,7 @@ function TeacherChanges() {
             headers: header,
           }
         )
-        .then(result => {
+        .then((result) => {
           swal(
             "Success!",
             "Username has been changed successfully.",

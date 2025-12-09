@@ -12,12 +12,9 @@ function LiterationList(props) {
       authadmin: localStorage.getItem("token"),
     };
     axios
-      .delete(
-        `https://back-end-production-a765.up.railway.app/Quiz/${idQuiz}`,
-        {
-          headers: header,
-        }
-      )
+      .delete(`http://localhost:3000/Quiz/${idQuiz}`, {
+        headers: header,
+      })
       .then(function (response) {
         location.reload();
       })
